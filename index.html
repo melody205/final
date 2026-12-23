@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>期末網頁</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+<script>
+$(document).ready(function() {
+    let lastX = 0;
+    let lastY = 0;
+    
+    let lastBlock = null;
+
+    let colors = [
+        "#FFB7C5",
+        "#CDB4DB",
+        "#A2D2FF",
+        "#BDE0C2",
+        "#FFD6A5"
+    ];
+
+    $(document).mousemove(function(e) {
+        let distance = Math.sqrt(
+        Math.pow(e.pageX - lastX, 2) + Math.pow(e.pageY - lastY, 2)
+        );
+
+        if (distance < 100) {
+        return;
+        }
+
+        lastX = e.pageX;
+        lastY = e.pageY;
+
+        let color = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+        let newBlock = $("<div class='block'></div>");
+
+        newBlock.css({
+            left: e.pageX - 25,
+            top: e.pageY - 25,
+            backgroundColor: color
+        });
+
+        $("body").append(newBlock);
+
+        if (lastBlock != null) {
+
+            lastBlock.animate({
+                top: $(window).height() - 55
+            }, 1500);
+
+        }
+
+        lastBlock = newBlock;
+
+    });
+
+});
+</script>
+
+</body>
+</html>
